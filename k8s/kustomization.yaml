@@ -1,0 +1,8 @@
+resources:
+  - db.yaml
+  - app.yaml
+images:
+  - name: ghcr.io/imashf26/atlas-api
+    newTag: latest
+  - name: ghcr.io/imashf26/atlas-web
+    newTag: latest
