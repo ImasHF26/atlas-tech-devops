@@ -1,0 +1,56 @@
+name: CI/CD Atlas Tech
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - run: pip install -r api/requirements.txt -r api/requirements-dev.txt
+      - run: pytest -v
+        working-directory: api
+      - run: npx --yes html-validate@11.28.0 frontend/index.html
+  integration:
+    name: Integration Docker Compose
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up -d --build --wait
+      - run: curl --fail --retry 5 --retry-all-errors http://localhost:8080/api/products
+      - if: failure()
+        run: docker compose logs
+  publish:
+    name: Publication des images
+    needs: integration
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: |
+          docker build -t ghcr.io/imashf26/atlas-api:${{ github.sha }} api
+          docker build -t ghcr.io/imashf26/atlas-web:${{ github.sha }} frontend
+          docker push ghcr.io/imashf26/atlas-api:${{ github.sha }}
+          docker push ghcr.io/imashf26/atlas-web:${{ github.sha }}
+  deploy:
+    name: Mise a jour GitOps
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sed -i "s/newTag: .*/newTag: ${{ github.sha }}/" k8s/kustomization.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "deploy: images ${{ github.sha }}"
+          git push
