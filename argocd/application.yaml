@@ -1,0 +1,13 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: atlas-tech, namespace: argocd }
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ImasHF26/atlas-tech-devops.git
+    targetRevision: main
+    path: k8s
+  destination: { server: https://kubernetes.default.svc, namespace: atlas }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]
