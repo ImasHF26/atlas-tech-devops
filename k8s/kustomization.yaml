@@ -3,6 +3,6 @@ resources:
   - app.yaml
 images:
   - name: ghcr.io/imashf26/atlas-api
-    newTag: latest
+    newTag: 858131f5076e584141bedc9030334e06ee1f5e74
   - name: ghcr.io/imashf26/atlas-web
-    newTag: latest
+    newTag: 858131f5076e584141bedc9030334e06ee1f5e74
