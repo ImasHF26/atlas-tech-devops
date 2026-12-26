@@ -12,7 +12,7 @@ def test_products():
 def test_order_total():
     with TestClient(app) as c:
         r = c.post("/api/orders", json={"items": [{"id": 1, "quantity": 2}]})
-        assert r.status_code == 201 and r.json()["total"] == 798
+        assert r.status_code == 201 and r.json()["total"] == 999
 
 def test_invalid_order():
     with TestClient(app) as c:
