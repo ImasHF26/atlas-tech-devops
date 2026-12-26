@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Tech | Matériel pour étudiants</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Figtree:wght@400;600&amp;display=swap" crossorigin="anonymous">
+<style>
+:root{--fond:#f3f5fa;--carte:#fff;--texte:#10233f;--doux:#56657d;--bleu:#2447d8;--safran:#ffb000;--bord:#dde3ee}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#0c1424;--carte:#152038;--texte:#eaf0fc;--doux:#a3b0c8;--bleu:#5573f5;--bord:#283754}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 1rem/1.55 Figtree,system-ui,sans-serif;background:var(--fond);color:var(--texte)}
+h1,h2,h3,.marque{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .6rem}
+.zone{max-width:72rem;margin:auto;padding:0 1.2rem}
+.bandeau{background:var(--safran);color:#10233f;text-align:center;padding:.45rem;font-weight:600}
+header{background:var(--carte);border-bottom:1px solid var(--bord);position:sticky;top:0;z-index:2}
+header .zone{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding-block:.8rem}
+.marque{font-size:1.5rem;margin:0}
+input{flex:1;min-width:12rem;font:inherit;padding:.65rem 1rem;border-radius:2rem;border:1px solid var(--bord);background:var(--fond);color:inherit}
+button{font:600 .95rem Figtree,system-ui,sans-serif;cursor:pointer;border:0;border-radius:2rem;padding:.65rem 1.2rem;background:var(--bleu);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--safran);outline-offset:2px}
+.accueil{background:#10233f;color:#fff}
+.accueil .zone{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:center;gap:2rem;padding-block:3.5rem}
+h1{font-size:clamp(2.2rem,5.5vw,4rem)}
+.accueil a{display:inline-block;background:var(--safran);color:#10233f;font-weight:600;padding:.8rem 1.5rem;border-radius:2rem;text-decoration:none}
+.accueil svg{width:100%;max-height:19rem}
+main section{padding-top:2.5rem}
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.filtres button{background:var(--carte);color:var(--texte);border:1px solid var(--bord)}
+.filtres [aria-pressed=true]{background:var(--texte);color:var(--fond)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.2rem}
+article{background:var(--carte);border:1px solid var(--bord);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column}
+article svg{width:100%;height:11rem;background:#e6ebf7;color:#10233f}
+article div{padding:1rem;display:flex;flex-direction:column;flex:1}
+article p{margin:0 0 .8rem;color:var(--doux)}
+article strong{font-size:1.35rem;margin:auto 0 .7rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.5rem;border-block:1px solid var(--bord);padding-block:1.5rem}
+dt{font-weight:600}dd{margin:0;color:var(--doux)}
+details{border-bottom:1px solid var(--bord);padding:.8rem 0}summary{cursor:pointer;font-weight:600}
+footer{background:#10233f;color:#fff;margin-top:3rem;padding:2rem 0}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(24rem,100%);border:0;padding:1.5rem;background:var(--carte);color:var(--texte)}
+dialog::backdrop{background:#0008}
+li{display:flex;justify-content:space-between;gap:.5rem;align-items:center;margin-bottom:.8rem}
+ul{padding:0}
+</style>
+</head>
+<body>
+<div class="bandeau">Livraison offerte dès 500 DH d’achat</div>
+<header>
+  <div class="zone">
+    <span class="marque">Atlas Tech</span>
+    <input type="search" id="recherche" placeholder="Rechercher un produit" aria-label="Rechercher un produit">
+    <button type="button" id="ouvrir">Panier (<span id="compteur">0</span>)</button>
+  </div>
+</header>
+
+<div class="accueil">
+  <div class="zone">
+    <div>
+      <!-- MESSAGE DE BIENVENUE : ligne à modifier à l'étape 5 -->
+      <h1>Bienvenue sur notre boutique en ligne</h1>
+      <p>Le matériel informatique pour vos cours, vos projets et vos nuits de code.</p>
+      <a href="#produits">Voir les produits</a>
+    </div>
+    <svg viewBox="0 0 300 240" role="img" aria-label="Casque audio sans fil">
+      <circle cx="150" cy="120" r="112" fill="#2447d8"/>
+      <path d="M75 140V115a75 75 0 0 1 150 0v25" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+      <rect x="55" y="125" width="48" height="76" rx="22" fill="#ffb000"/>
+      <rect x="197" y="125" width="48" height="76" rx="22" fill="#ffb000"/>
+    </svg>
+  </div>
+</div>
+
+<main class="zone">
+  <section id="produits">
+    <h2>Nos produits</h2>
+    <div class="filtres" id="filtres"></div>
+    <div class="grille" id="grille"></div>
+    <p id="vide" hidden>Aucun produit trouvé. Essayez un autre mot.</p>
+  </section>
+  <section>
+    <dl>
+      <div><dt>Livraison en 2 à 4 jours</dt><dd>Partout au Maroc.</dd></div>
+      <div><dt>Paiement à la livraison</dt><dd>En espèces ou par carte.</dd></div>
+      <div><dt>Retour sous 7 jours</dt><dd>Produit complet dans son emballage.</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Questions fréquentes</h2>
+    <details><summary>Les produits sont-ils garantis ?</summary><p>Oui, pendant 12 mois.</p></details>
+    <details><summary>Comment suivre ma commande ?</summary><p>Vous recevez un lien de suivi par e-mail.</p></details>
+  </section>
+</main>
+
+<footer><div class="zone">Atlas Tech, Rabat. contact@example.com<br>Boutique fictive créée pour un TP DevOps.</div></footer>
+
+<dialog id="panier" aria-label="Votre panier">
+  <h2>Votre panier</h2>
+  <ul id="lignes"></ul>
+  <p id="total"></p>
+  <p><button type="button" id="commander">Commander</button></p>
+  <p id="message" role="status"></p>
+  <form method="dialog"><button type="submit">Continuer mes achats</button></form>
+</dialog>
+
+<script>
+const dessins = {
+  casque: '<path d="M62 70V55a38 38 0 0 1 76 0v15" fill="none" stroke="currentColor" stroke-width="9"/><rect x="50" y="62" width="24" height="40" rx="11" fill="#2447d8"/><rect x="126" y="62" width="24" height="40" rx="11" fill="#2447d8"/>',
+  clavier: '<rect x="25" y="35" width="150" height="60" rx="9" fill="currentColor"/><path d="M38 50h124M38 65h124" stroke="#fff" stroke-width="9" stroke-dasharray="11 5"/><path d="M62 81h76" stroke="#ffb000" stroke-width="9"/>',
+  souris: '<rect x="72" y="18" width="56" height="94" rx="28" fill="currentColor"/><path d="M100 18v36" stroke="#fff" stroke-width="3"/><rect x="95" y="32" width="10" height="20" rx="5" fill="#ffb000"/>',
+  sac: '<path d="M78 40V28a22 18 0 0 1 44 0v12" fill="none" stroke="currentColor" stroke-width="8"/><rect x="55" y="34" width="90" height="82" rx="16" fill="#2447d8"/><rect x="70" y="72" width="60" height="30" rx="8" fill="#ffb000"/>',
+  ecran: '<rect x="35" y="18" width="130" height="80" rx="7" fill="currentColor"/><rect x="43" y="26" width="114" height="64" fill="#2447d8"/><path d="M90 98h20l6 18H84z" fill="currentColor"/>',
+  cle: '<rect x="55" y="48" width="70" height="36" rx="8" fill="#2447d8"/><rect x="125" y="54" width="28" height="24" fill="currentColor"/><circle cx="72" cy="66" r="6" fill="#ffb000"/>'
+};
+let produits = [];
+const $ = id => document.getElementById(id);
+const panier = new Map();
+let categorie = 'Tout';
+
+function afficher() {
+  const mot = $('recherche').value.toLowerCase();
+  const liste = produits.filter(p => (categorie === 'Tout' || p[1] === categorie) && p[0].toLowerCase().includes(mot));
+  $('grille').innerHTML = liste.map(([nom, , info, prix, dessin]) =>
+    `<article><svg viewBox="0 0 200 130" aria-hidden="true">${dessins[dessin]}</svg><div><h3>${nom}</h3><p>${info}</p><strong>${prix} DH</strong><button type="button" data-ajout="${nom}">Ajouter au panier</button></div></article>`).join('');
+  $('vide').hidden = liste.length > 0;
+}
+function majPanier() {
+  let total = 0, nombre = 0;
+  $('lignes').innerHTML = [...panier].map(([nom, q]) => {
+    const prix = produits.find(p => p[0] === nom)[3] * q;
+    total += prix; nombre += q;
+    return `<li><span>${q} × ${nom}<br>${prix} DH</span><button type="button" data-retrait="${nom}">Retirer</button></li>`;
+  }).join('');
+  $('compteur').textContent = nombre;
+  $('total').textContent = nombre ? `Total : ${total} DH` : 'Votre panier est vide.';
+}
+document.addEventListener('click', e => {
+  const { ajout, retrait, cat } = e.target.dataset;
+  if (ajout) panier.set(ajout, (panier.get(ajout) || 0) + 1);
+  if (retrait) panier.delete(retrait);
+  if (ajout || retrait) majPanier();
+  if (cat) {
+    categorie = cat;
+    document.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+    afficher();
+  }
+});
+$('recherche').addEventListener('input', afficher);
+$('ouvrir').addEventListener('click', () => $('panier').showModal());
+$('commander').addEventListener('click', async () => {
+  if (!panier.size) return;
+  const items = [...panier].map(([nom, quantity]) => ({ id: produits.find(p => p[0] === nom)[5], quantity }));
+  const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items }) });
+  if (!r.ok) { $('message').textContent = 'Commande refusée.'; return; }
+  const commande = await r.json();
+  panier.clear();
+  majPanier();
+  $('message').textContent = `Commande ${commande.id} enregistrée : ${commande.total} DH`;
+});
+fetch('/api/products').then(r => r.json()).then(data => {
+  produits = data.map(p => [p.name, p.category, p.info, p.price, p.image, p.id]);
+  $('filtres').innerHTML = ['Tout', ...new Set(produits.map(p => p[1]))].map(c =>
+  `<button type="button" data-cat="${c}" aria-pressed="${c === 'Tout'}">${c}</button>`).join('');
+  afficher();
+  majPanier();
+});
+</script>
+</body>
+</html>
